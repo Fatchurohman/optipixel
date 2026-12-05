@@ -41,24 +41,32 @@
 </head>
 <body class="bg-[#0b0c10] text-amber-50 min-h-screen flex flex-col font-sans antialiased selection:bg-amber-500 selection:text-black">
 
-  <header class="border-b border-amber-950/60 bg-[#0e1017]/90 backdrop-blur sticky top-0 z-50 shadow-lg shadow-black/40">
+  <header class="border-b border-amber-950/60 bg-[#0e1017]/90 backdrop-blur sticky top-0 z-40 shadow-lg shadow-black/40">
     <div class="max-w-5xl mx-auto px-4 py-4">
-      <div class="flex items-center justify-between">
+      <div class="flex items-center justify-between gap-2">
         <div class="flex items-center space-x-3">
-          <div class="w-10 h-10 rounded-xl bg-gold-gradient p-[1px] shadow-lg shadow-amber-950/50">
+          <div class="w-10 h-10 rounded-xl bg-gold-gradient p-[1px] shadow-lg shadow-amber-950/50 flex-shrink-0">
             <div class="w-full h-full bg-black rounded-[11px] flex items-center justify-center font-bold text-sm text-gold-gradient tracking-wider">
               OP
             </div>
           </div>
           <div>
-            <h1 class="text-lg font-bold tracking-wide text-gold-gradient">OptiPixel <span class="text-xs uppercase px-2 py-0.5 rounded border border-amber-500/40 text-amber-300 font-normal">Luxury</span></h1>
-            <p class="text-[11px] text-amber-200/60 tracking-wider">Bulk Client-Side Image Optimizer &amp; Converter</p>
+            <h1 class="text-base sm:text-lg font-bold tracking-wide text-gold-gradient">OptiPixel <span class="text-[10px] sm:text-xs uppercase px-2 py-0.5 rounded border border-amber-500/40 text-amber-300 font-normal">Luxury</span></h1>
+            <p class="text-[10px] sm:text-[11px] text-amber-200/60 tracking-wider">Bulk Client-Side Image Optimizer &amp; Converter</p>
           </div>
         </div>
 
-        <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-medium bg-amber-950/40 text-amber-300 border border-amber-500/30 shadow-inner">
-          100% Private Local
-        </span>
+        <div class="flex items-center gap-2">
+          <button id="openReadMeBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/40 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span>Baca Saya</span>
+          </button>
+          <span class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full text-[11px] font-medium bg-amber-950/40 text-amber-300 border border-amber-500/30 shadow-inner">
+            100% Private Local
+          </span>
+        </div>
       </div>
 
       <div class="flex items-center justify-center mt-3 pt-2.5 border-t border-amber-900/30">
@@ -164,6 +172,52 @@
     OptiPixel Luxury Edition &bull; 100% Native Client-Side Engine
   </footer>
 
+  <!-- Modal Baca Saya -->
+  <div id="readMeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-[#12151e] border-gold-glow rounded-2xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-amber-900/40 bg-[#0e1017]">
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-gold-gradient">Baca Saya &amp; Lisensi</h3>
+          <p class="text-[11px] text-amber-200/50">OptiPixel Luxury &bull; developer : fatur62</p>
+        </div>
+        <button id="closeReadMeX" type="button" class="p-1.5 rounded-lg text-amber-400/60 hover:text-amber-200 hover:bg-amber-950/50 transition" aria-label="Tutup">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5 text-xs sm:text-sm text-amber-100/80 leading-relaxed">
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-amber-400">Panduan Penggunaan</h4>
+          <ol class="list-decimal list-inside space-y-1.5 text-xs text-amber-100/80">
+            <li><strong class="text-amber-200">Pilih Format Tujuan:</strong> Gunakan <strong>WebP</strong> untuk ukuran paling kecil, <strong>JPEG</strong> untuk kompatibilitas universal, atau <strong>PNG</strong> untuk kualitas asli (lossless).</li>
+            <li><strong class="text-amber-200">Mode Cover Lagu (Maks 100 KB):</strong> Klik tombol cepat <strong>100 KB (Cover)</strong> atau isi kolom <em>Target Maks (KB)</em>. Aplikasi otomatis menyesuaikan kualitas dan dimensi agar ukuran akhir tembus di bawah target.</li>
+            <li><strong class="text-amber-200">Mode Manual:</strong> Kosongkan kolom <em>Target Maks (KB)</em> (klik <strong>Off</strong>) untuk mengatur kualitas lewat slider dan batas lebar (px) secara manual.</li>
+            <li><strong class="text-amber-200">Proses Massal (Bulk):</strong> Klik kotak unggah atau seret banyak gambar sekaligus. Unduh satu per satu atau gabungkan semuanya ke dalam satu berkas <strong>.ZIP</strong>.</li>
+            <li><strong class="text-amber-200">Privasi Terjamin:</strong> Seluruh proses kompresi berjalan 100% di browser perangkat Anda. Tidak ada gambar yang dikirim atau disimpan ke server mana pun.</li>
+          </ol>
+        </div>
+
+        <div class="border-t border-amber-900/40 pt-4 space-y-2">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-amber-400">MIT License</h4>
+          <div class="bg-[#0a0c12] border border-amber-500/20 rounded-xl p-3.5 text-[11px] font-mono text-amber-200/70 space-y-2.5 leading-relaxed">
+            <p class="text-amber-300 font-semibold">Copyright (c) 2026 fatur62</p>
+            <p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
+            <p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
+            <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-amber-900/40 bg-[#0e1017] flex justify-end">
+        <button id="closeReadMeBtn" type="button" class="px-4 py-2 rounded-lg bg-gold-gradient hover:brightness-110 text-black text-xs font-bold transition">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     'use strict';
 
@@ -186,6 +240,29 @@
     const totalSaved = document.getElementById('totalSaved');
     const clearBtn = document.getElementById('clearBtn');
     const downloadAllBtn = document.getElementById('downloadAllBtn');
+
+    // Modal Baca Saya
+    const readMeModal = document.getElementById('readMeModal');
+    const openReadMeBtn = document.getElementById('openReadMeBtn');
+    const closeReadMeX = document.getElementById('closeReadMeX');
+    const closeReadMeBtn = document.getElementById('closeReadMeBtn');
+
+    const toggleReadMe = (show) => {
+      readMeModal.classList.toggle('hidden', !show);
+      document.body.classList.toggle('overflow-hidden', show);
+    };
+
+    openReadMeBtn.addEventListener('click', () => toggleReadMe(true));
+    closeReadMeX.addEventListener('click', () => toggleReadMe(false));
+    closeReadMeBtn.addEventListener('click', () => toggleReadMe(false));
+    readMeModal.addEventListener('click', (e) => {
+      if (e.target === readMeModal) toggleReadMe(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !readMeModal.classList.contains('hidden')) {
+        toggleReadMe(false);
+      }
+    });
 
     const escapeHtml = (str) => String(str).replace(/[&<>"']/g, (m) => ({
       '&': '&amp;',
@@ -300,7 +377,7 @@
       const targetKb = parseInt(options.targetKb, 10);
       const targetBytes = (!isNaN(targetKb) && targetKb > 0) ? targetKb * 1024 : 0;
 
-      // Mode Manual (tanpa Target KB)
+      // Mode Manual
       if (!targetBytes) {
         const blob = await renderCanvasToBlob(img, width, height, options.format, options.quality);
         return { blob, width, height };
@@ -317,16 +394,13 @@
             return { blob, width: currentW, height: currentH };
           }
         } else {
-          // Cek kualitas tinggi dulu
           const highBlob = await renderCanvasToBlob(img, currentW, currentH, options.format, 0.92);
           if (highBlob.size <= targetBytes) {
             return { blob: highBlob, width: currentW, height: currentH };
           }
 
-          // Cek kualitas minimum di dimensi saat ini
           const lowBlob = await renderCanvasToBlob(img, currentW, currentH, options.format, 0.12);
           if (lowBlob.size <= targetBytes) {
-            // Binary search untuk mencari kualitas terbaik di bawah targetBytes
             let minQ = 0.12;
             let maxQ = 0.92;
             let bestBlob = lowBlob;
@@ -344,13 +418,11 @@
             return { blob: bestBlob, width: currentW, height: currentH };
           }
 
-          // Jika dimensi sudah terlalu kecil, kembalikan hasil terkecil
           if (currentW <= 200) {
             return { blob: lowBlob, width: currentW, height: currentH };
           }
         }
 
-        // Perkecil dimensi 15% lalu coba lagi
         currentW = Math.max(200, Math.round(currentW * 0.85));
         currentH = Math.max(200, Math.round(currentH * 0.85));
       }
@@ -528,7 +600,6 @@
       }
     };
 
-    // Event Delegation untuk hapus item
     itemsList.addEventListener('click', (e) => {
       const deleteBtn = e.target.closest('.remove-btn');
       if (!deleteBtn) return;
@@ -541,7 +612,6 @@
       updateStats();
     });
 
-    // Batch Download ZIP
     downloadAllBtn.addEventListener('click', async () => {
       if (typeof JSZip === 'undefined') {
         alert('Library JSZip gagal dimuat. Pastikan koneksi internet aktif lalu muat ulang halaman.');
