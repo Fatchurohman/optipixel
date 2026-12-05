@@ -28,7 +28,6 @@
       border: 1px solid rgba(212, 175, 55, 0.35);
       box-shadow: 0 0 15px rgba(212, 175, 55, 0.08);
     }
-    /* Grid Papan Catur untuk Transparansi */
     .bg-transparent-grid {
       background-image: linear-gradient(45deg, #1d222e 25%, transparent 25%), 
                         linear-gradient(-45deg, #1d222e 25%, transparent 25%), 
@@ -53,12 +52,12 @@
           </div>
           <div>
             <h1 class="text-lg font-bold tracking-wide text-gold-gradient">OptiPixel <span class="text-xs uppercase px-2 py-0.5 rounded border border-amber-500/40 text-amber-300 font-normal">Luxury</span></h1>
-            <p class="text-[11px] text-amber-200/60 tracking-wider">Bulk Client-Side Image Optimizer & Converter</p>
+            <p class="text-[11px] text-amber-200/60 tracking-wider">Bulk Client-Side Image Optimizer &amp; Converter</p>
           </div>
         </div>
 
         <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-medium bg-amber-950/40 text-amber-300 border border-amber-500/30 shadow-inner">
-          100% Private Offline
+          100% Private Local
         </span>
       </div>
 
@@ -79,30 +78,41 @@
           <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
           Pengaturan Konversi
         </h2>
-        <span class="text-[11px] text-amber-200/50">Diproses langsung oleh prosesor perangkat</span>
+        <span class="text-[11px] text-amber-200/50">Diproses langsung di perangkat</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
         <div>
           <label for="formatSelect" class="block text-xs font-semibold text-amber-200/80 mb-2">Format Tujuan</label>
           <select id="formatSelect" class="w-full bg-[#0a0c12] border border-amber-500/30 rounded-xl px-3.5 py-2.5 text-sm text-amber-100 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition">
-            <option value="image/webp" selected>WebP (Ukuran Paling Ringan & Cepat)</option>
-            <option value="image/jpeg">JPEG / JPG (Format Universal)</option>
-            <option value="image/png">PNG (Kualitas Lossless / Asli)</option>
+            <option value="image/webp" selected>WebP (Paling Ringan)</option>
+            <option value="image/jpeg">JPEG / JPG (Universal)</option>
+            <option value="image/png">PNG (Lossless / Asli)</option>
           </select>
         </div>
 
         <div>
           <div class="flex justify-between items-center mb-2">
-            <label for="qualityRange" class="block text-xs font-semibold text-amber-200/80">Kualitas Gambar</label>
+            <label for="qualityRange" class="block text-xs font-semibold text-amber-200/80">Kualitas Manual</label>
             <span id="qualityVal" class="text-xs font-mono font-bold text-amber-400">80%</span>
           </div>
           <input id="qualityRange" type="range" min="10" max="100" value="80" class="w-full h-2 bg-neutral-800 rounded-lg appearance-none cursor-pointer accent-[#D4AF37]">
+          <p id="qualityHint" class="text-[10px] text-amber-300/40 mt-1.5">Otomatis jika Target KB diisi</p>
         </div>
 
         <div>
-          <label for="maxWidthInput" class="block text-xs font-semibold text-amber-200/80 mb-2">Batas Lebar (px) - Opsional</label>
-          <input id="maxWidthInput" type="number" placeholder="Contoh: 1920 (Kosong = Asli)" class="w-full bg-[#0a0c12] border border-amber-500/30 rounded-xl px-3.5 py-2 text-sm text-amber-100 placeholder:text-neutral-600 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition">
+          <label for="maxWidthInput" class="block text-xs font-semibold text-amber-200/80 mb-2">Batas Lebar (px)</label>
+          <input id="maxWidthInput" type="number" min="100" placeholder="Kosong = Asli" class="w-full bg-[#0a0c12] border border-amber-500/30 rounded-xl px-3.5 py-2 text-sm text-amber-100 placeholder:text-neutral-600 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition">
+        </div>
+
+        <div>
+          <label for="targetKbInput" class="block text-xs font-semibold text-amber-200/80 mb-2">Target Maks (KB)</label>
+          <input id="targetKbInput" type="number" min="10" placeholder="Contoh: 100" class="w-full bg-[#0a0c12] border border-amber-500/30 rounded-xl px-3.5 py-2 text-sm text-amber-100 placeholder:text-neutral-600 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition">
+          <div class="flex items-center gap-1.5 mt-1.5">
+            <button type="button" data-kb="100" class="kb-preset px-2 py-0.5 rounded bg-amber-950/60 hover:bg-amber-800/70 border border-amber-500/30 text-[10px] font-semibold text-amber-300 transition">100 KB (Cover)</button>
+            <button type="button" data-kb="50" class="kb-preset px-2 py-0.5 rounded bg-amber-950/40 hover:bg-amber-800/70 border border-amber-500/20 text-[10px] text-amber-300/80 transition">50 KB</button>
+            <button type="button" data-kb="" class="kb-preset px-2 py-0.5 rounded bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-[10px] text-neutral-400 transition">Off</button>
+          </div>
         </div>
       </div>
     </section>
@@ -116,7 +126,7 @@
         </svg>
       </div>
       <div>
-        <p class="text-sm font-semibold text-amber-100 pointer-events-none">Klik untuk memilih file atau seret & lepas ke sini</p>
+        <p class="text-sm font-semibold text-amber-100 pointer-events-none">Klik untuk memilih file atau seret &amp; lepas ke sini</p>
         <p class="text-xs text-amber-300/50 mt-1 pointer-events-none">Bisa pilih banyak foto sekaligus (Bulk Processing)</p>
       </div>
     </div>
@@ -127,7 +137,7 @@
           Total File: <span id="totalCount" class="font-bold text-amber-300">0</span> &bull; 
           Hemat Ruang: <span id="totalSaved" class="font-bold text-emerald-400 font-mono">0 KB (0%)</span>
         </div>
-        <p class="text-[11px] text-amber-400/60 mt-0.5">📦 Unduh seluruh hasil sekaligus dalam 1 berkas arsip .ZIP</p>
+        <p class="text-[11px] text-amber-400/60 mt-0.5">Unduh seluruh hasil sekaligus dalam 1 berkas arsip .ZIP</p>
       </div>
       
       <div class="flex items-center space-x-2 w-full sm:w-auto justify-end">
@@ -158,13 +168,17 @@
     'use strict';
 
     const state = { files: [] };
+    let currentRunId = 0;
 
     const dropZone = document.getElementById('dropZone');
     const fileInput = document.getElementById('fileInput');
     const qualityRange = document.getElementById('qualityRange');
     const qualityVal = document.getElementById('qualityVal');
+    const qualityHint = document.getElementById('qualityHint');
     const formatSelect = document.getElementById('formatSelect');
     const maxWidthInput = document.getElementById('maxWidthInput');
+    const targetKbInput = document.getElementById('targetKbInput');
+    const kbPresets = document.querySelectorAll('.kb-preset');
     const itemsList = document.getElementById('itemsList');
     const listHeader = document.getElementById('listHeader');
     const statsBar = document.getElementById('statsBar');
@@ -172,6 +186,14 @@
     const totalSaved = document.getElementById('totalSaved');
     const clearBtn = document.getElementById('clearBtn');
     const downloadAllBtn = document.getElementById('downloadAllBtn');
+
+    const escapeHtml = (str) => String(str).replace(/[&<>"']/g, (m) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[m]));
 
     const formatBytes = (bytes, decimals = 1) => {
       if (!bytes || bytes <= 0) return '0 B';
@@ -189,106 +211,211 @@
       return 'webp';
     };
 
-    const compressImage = async (file, options) => {
+    const syncControlsState = () => {
+      const isPng = formatSelect.value === 'image/png';
+      const targetKb = parseInt(targetKbInput.value, 10);
+      const hasTarget = !isNaN(targetKb) && targetKb > 0;
+
+      const disableSlider = isPng || hasTarget;
+      qualityRange.disabled = disableSlider;
+      qualityRange.classList.toggle('opacity-40', disableSlider);
+      qualityRange.classList.toggle('cursor-not-allowed', disableSlider);
+
+      if (isPng) {
+        qualityVal.textContent = 'Lossless';
+        qualityHint.textContent = hasTarget ? 'PNG akan mengecilkan dimensi' : 'PNG tidak memakai slider kualitas';
+      } else if (hasTarget) {
+        qualityVal.textContent = `Auto ≤${targetKb}KB`;
+        qualityHint.textContent = 'Kualitas & dimensi diatur otomatis';
+      } else {
+        qualityVal.textContent = `${qualityRange.value}%`;
+        qualityHint.textContent = 'Otomatis jika Target KB diisi';
+      }
+    };
+
+    const renderCanvasToBlob = (img, width, height, format, quality) => {
       return new Promise((resolve, reject) => {
-        const img = new Image();
-        const reader = new FileReader();
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
 
-        reader.onload = (e) => {
-          if (typeof e.target.result === 'string') {
-            img.src = e.target.result;
-          } else {
-            reject(new Error('Format pembacaan file gagal'));
-          }
-        };
-        
-        reader.onerror = () => reject(new Error('Gagal membaca file dari disk'));
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          reject(new Error('Canvas context tidak didukung'));
+          return;
+        }
 
-        img.onload = () => {
-          let { width, height } = img;
-          const maxWidth = parseInt(options.maxWidth, 10);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
 
-          if (!isNaN(maxWidth) && maxWidth > 0 && width > maxWidth) {
-            height = Math.round((height * maxWidth) / width);
-            width = maxWidth;
-          }
+        if (format === 'image/jpeg') {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, width, height);
+        }
 
-          const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
+        ctx.drawImage(img, 0, 0, width, height);
 
-          const ctx = canvas.getContext('2d');
-          if (!ctx) {
-            reject(new Error('Canvas context tidak didukung'));
-            return;
-          }
-
-          // Latar belakang putih hanya jika format tujuan JPEG
-          if (options.format === 'image/jpeg') {
-            ctx.fillStyle = '#FFFFFF';
-            ctx.fillRect(0, 0, width, height);
-          }
-
-          ctx.drawImage(img, 0, 0, width, height);
-
-          canvas.toBlob(
-            (blob) => {
-              if (blob) {
-                resolve(blob);
-              } else {
-                reject(new Error('Canvas gagal menghasilkan Blob'));
-              }
-            },
-            options.format,
-            options.quality
-          );
-        };
-
-        img.onerror = () => reject(new Error('File bukan gambar yang valid'));
-        reader.readAsDataURL(file);
+        canvas.toBlob(
+          (blob) => {
+            if (blob) resolve(blob);
+            else reject(new Error('Canvas gagal menghasilkan Blob'));
+          },
+          format,
+          format === 'image/png' ? undefined : quality
+        );
       });
     };
 
+    const loadImageFromFile = (file) => {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const objectUrl = URL.createObjectURL(file);
+
+        img.onload = () => {
+          URL.revokeObjectURL(objectUrl);
+          resolve(img);
+        };
+
+        img.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          reject(new Error('File bukan gambar yang valid atau format tidak didukung'));
+        };
+
+        img.src = objectUrl;
+      });
+    };
+
+    const compressImage = async (file, options) => {
+      const img = await loadImageFromFile(file);
+
+      let width = img.naturalWidth || img.width;
+      let height = img.naturalHeight || img.height;
+      const maxWidth = parseInt(options.maxWidth, 10);
+
+      if (!isNaN(maxWidth) && maxWidth > 0 && width > maxWidth) {
+        height = Math.round((height * maxWidth) / width);
+        width = maxWidth;
+      }
+
+      const targetKb = parseInt(options.targetKb, 10);
+      const targetBytes = (!isNaN(targetKb) && targetKb > 0) ? targetKb * 1024 : 0;
+
+      // Mode Manual (tanpa Target KB)
+      if (!targetBytes) {
+        const blob = await renderCanvasToBlob(img, width, height, options.format, options.quality);
+        return { blob, width, height };
+      }
+
+      // Mode Auto Target KB
+      let currentW = width;
+      let currentH = height;
+
+      for (let scaleStep = 0; scaleStep < 7; scaleStep++) {
+        if (options.format === 'image/png') {
+          const blob = await renderCanvasToBlob(img, currentW, currentH, options.format);
+          if (blob.size <= targetBytes || currentW <= 200) {
+            return { blob, width: currentW, height: currentH };
+          }
+        } else {
+          // Cek kualitas tinggi dulu
+          const highBlob = await renderCanvasToBlob(img, currentW, currentH, options.format, 0.92);
+          if (highBlob.size <= targetBytes) {
+            return { blob: highBlob, width: currentW, height: currentH };
+          }
+
+          // Cek kualitas minimum di dimensi saat ini
+          const lowBlob = await renderCanvasToBlob(img, currentW, currentH, options.format, 0.12);
+          if (lowBlob.size <= targetBytes) {
+            // Binary search untuk mencari kualitas terbaik di bawah targetBytes
+            let minQ = 0.12;
+            let maxQ = 0.92;
+            let bestBlob = lowBlob;
+
+            for (let i = 0; i < 6; i++) {
+              const midQ = (minQ + maxQ) / 2;
+              const midBlob = await renderCanvasToBlob(img, currentW, currentH, options.format, midQ);
+              if (midBlob.size <= targetBytes) {
+                bestBlob = midBlob;
+                minQ = midQ;
+              } else {
+                maxQ = midQ;
+              }
+            }
+            return { blob: bestBlob, width: currentW, height: currentH };
+          }
+
+          // Jika dimensi sudah terlalu kecil, kembalikan hasil terkecil
+          if (currentW <= 200) {
+            return { blob: lowBlob, width: currentW, height: currentH };
+          }
+        }
+
+        // Perkecil dimensi 15% lalu coba lagi
+        currentW = Math.max(200, Math.round(currentW * 0.85));
+        currentH = Math.max(200, Math.round(currentH * 0.85));
+      }
+
+      const fallbackBlob = await renderCanvasToBlob(img, currentW, currentH, options.format, 0.12);
+      return { blob: fallbackBlob, width: currentW, height: currentH };
+    };
+
     const processAllFiles = async () => {
+      const runId = ++currentRunId;
       const quality = parseFloat(qualityRange.value) / 100;
       const format = formatSelect.value;
       const maxWidth = maxWidthInput.value;
+      const targetKb = targetKbInput.value;
 
-      for (let item of state.files) {
-        if (item.status === 'done') continue;
+      const queue = [...state.files];
+
+      for (const item of queue) {
+        if (runId !== currentRunId) return;
+        if (!state.files.includes(item) || item.status === 'done') continue;
+
         item.status = 'processing';
         renderItems();
 
         try {
-          const blob = await compressImage(item.originalFile, { quality, format, maxWidth });
-          item.compressedBlob = blob;
-          item.compressedSize = blob.size;
+          const result = await compressImage(item.originalFile, { quality, format, maxWidth, targetKb });
+
+          if (runId !== currentRunId || !state.files.includes(item)) return;
+
+          item.compressedBlob = result.blob;
+          item.compressedSize = result.blob.size;
+          item.outWidth = result.width;
+          item.outHeight = result.height;
           item.status = 'done';
           if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
-          item.previewUrl = URL.createObjectURL(blob);
+          item.previewUrl = URL.createObjectURL(result.blob);
         } catch (err) {
+          if (runId !== currentRunId || !state.files.includes(item)) return;
           item.status = 'error';
           console.error(err);
         }
+
+        renderItems();
+        updateStats();
       }
-      renderItems();
-      updateStats();
     };
 
     const handleFiles = (incomingFiles) => {
       if (!incomingFiles || incomingFiles.length === 0) return;
 
-      const validFiles = Array.from(incomingFiles).filter(file => file && file.type && file.type.startsWith('image/'));
+      const validFiles = Array.from(incomingFiles).filter(
+        (file) => file && file.type && file.type.startsWith('image/')
+      );
       if (validFiles.length === 0) return;
 
       validFiles.forEach((file) => {
-        const id = `${file.name}-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
+        const id = `${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
         state.files.push({
           id,
           originalFile: file,
           originalSize: file.size || 0,
           compressedBlob: null,
           compressedSize: 0,
+          outWidth: 0,
+          outHeight: 0,
           status: 'pending',
           previewUrl: null
         });
@@ -315,18 +442,26 @@
       let originalTotal = 0;
       let compressedTotal = 0;
 
-      state.files.forEach(f => {
+      state.files.forEach((f) => {
         if (f.status === 'done') {
           originalTotal += f.originalSize;
           compressedTotal += f.compressedSize;
         }
       });
 
-      const savedBytes = Math.max(0, originalTotal - compressedTotal);
-      const savedPercent = originalTotal > 0 ? Math.round((savedBytes / originalTotal) * 100) : 0;
-
+      const diffBytes = originalTotal - compressedTotal;
       totalCount.textContent = total;
-      totalSaved.textContent = `${formatBytes(savedBytes)} (${savedPercent}%)`;
+
+      if (diffBytes >= 0) {
+        const savedPercent = originalTotal > 0 ? Math.round((diffBytes / originalTotal) * 100) : 0;
+        totalSaved.className = 'font-bold text-emerald-400 font-mono';
+        totalSaved.textContent = `${formatBytes(diffBytes)} (${savedPercent}%)`;
+      } else {
+        const grewBytes = Math.abs(diffBytes);
+        const grewPercent = originalTotal > 0 ? Math.round((grewBytes / originalTotal) * 100) : 0;
+        totalSaved.className = 'font-bold text-rose-400 font-mono';
+        totalSaved.textContent = `+${formatBytes(grewBytes)} (+${grewPercent}%)`;
+      }
     };
 
     const renderItems = () => {
@@ -335,14 +470,17 @@
 
       state.files.forEach((item) => {
         const ext = getExtension();
-        const baseName = item.originalFile.name.substring(0, item.originalFile.name.lastIndexOf('.')) || item.originalFile.name;
-        const newFileName = `${baseName}_optimized.${ext}`;
-        
+        const rawName = item.originalFile.name;
+        const dotIdx = rawName.lastIndexOf('.');
+        const baseName = dotIdx > 0 ? rawName.substring(0, dotIdx) : rawName;
+        const safeOriginalName = escapeHtml(rawName);
+        const safeDownloadName = escapeHtml(`${baseName}_optimized.${ext}`);
+
         const card = document.createElement('div');
         card.className = 'bg-[#12151e] border border-amber-500/20 hover:border-amber-500/40 rounded-xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md transition';
 
-        const reduction = item.compressedSize > 0 
-          ? Math.round(((item.originalSize - item.compressedSize) / item.originalSize) * 100) 
+        const reduction = (item.compressedSize > 0 && item.originalSize > 0)
+          ? Math.round(((item.originalSize - item.compressedSize) / item.originalSize) * 100)
           : 0;
 
         card.innerHTML = `
@@ -351,12 +489,13 @@
               ${item.previewUrl ? `<img src="${item.previewUrl}" class="w-full h-full object-contain" alt="Preview">` : `<span class="text-xs text-amber-500/40">...</span>`}
             </div>
             <div class="min-w-0 flex-1">
-              <p class="text-xs sm:text-sm font-semibold text-amber-100 truncate">${item.originalFile.name}</p>
-              <div class="flex items-center space-x-2 text-[11px] text-amber-300/60 mt-0.5">
+              <p class="text-xs sm:text-sm font-semibold text-amber-100 truncate">${safeOriginalName}</p>
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-amber-300/60 mt-0.5">
                 <span>${formatBytes(item.originalSize)}</span>
                 <span>&rarr;</span>
                 <span class="text-amber-300 font-bold font-mono">${item.compressedSize ? formatBytes(item.compressedSize) : '...'}</span>
                 ${item.status === 'done' ? `<span class="font-bold ${reduction >= 0 ? 'text-emerald-400' : 'text-rose-400'}">(${reduction >= 0 ? `-${reduction}%` : `+${Math.abs(reduction)}%`})</span>` : ''}
+                ${item.status === 'done' && item.outWidth ? `<span class="text-amber-200/40 font-mono">&bull; ${item.outWidth}&times;${item.outHeight}px</span>` : ''}
               </div>
             </div>
           </div>
@@ -365,12 +504,12 @@
             ${item.status === 'processing' ? `<span class="text-xs text-amber-400 font-medium animate-pulse">Mengoptimasi...</span>` : ''}
             ${item.status === 'error' ? `<span class="text-xs text-rose-400 font-medium">Gagal</span>` : ''}
             ${item.status === 'done' ? `
-              <a href="${item.previewUrl}" download="${newFileName}" title="Unduh file ini" class="px-3.5 py-1.5 rounded-lg bg-amber-950/70 hover:bg-amber-900/80 border border-amber-500/40 text-xs font-semibold text-amber-200 transition flex items-center space-x-1">
+              <a href="${item.previewUrl}" download="${safeDownloadName}" title="Unduh file ini" class="px-3.5 py-1.5 rounded-lg bg-amber-950/70 hover:bg-amber-900/80 border border-amber-500/40 text-xs font-semibold text-amber-200 transition flex items-center space-x-1">
                 <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                 <span>Unduh (.${currentExt})</span>
               </a>
             ` : ''}
-            <button data-id="${item.id}" class="remove-btn p-1.5 rounded-lg text-amber-500/40 hover:text-rose-400 hover:bg-amber-950/40 transition">
+            <button data-id="${item.id}" class="remove-btn p-1.5 rounded-lg text-amber-500/40 hover:text-rose-400 hover:bg-amber-950/40 transition" title="Hapus">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -382,22 +521,34 @@
       });
     };
 
-    // Event Delegation
+    const reprocessIfNeeded = () => {
+      if (state.files.length > 0) {
+        state.files.forEach((f) => (f.status = 'pending'));
+        processAllFiles();
+      }
+    };
+
+    // Event Delegation untuk hapus item
     itemsList.addEventListener('click', (e) => {
       const deleteBtn = e.target.closest('.remove-btn');
       if (!deleteBtn) return;
       const id = deleteBtn.getAttribute('data-id');
-      const targetItem = state.files.find(f => f.id === id);
+      const targetItem = state.files.find((f) => f.id === id);
       if (targetItem && targetItem.previewUrl) URL.revokeObjectURL(targetItem.previewUrl);
-      
-      state.files = state.files.filter(f => f.id !== id);
+
+      state.files = state.files.filter((f) => f.id !== id);
       renderItems();
       updateStats();
     });
 
     // Batch Download ZIP
     downloadAllBtn.addEventListener('click', async () => {
-      const doneItems = state.files.filter(f => f.status === 'done' && f.compressedBlob);
+      if (typeof JSZip === 'undefined') {
+        alert('Library JSZip gagal dimuat. Pastikan koneksi internet aktif lalu muat ulang halaman.');
+        return;
+      }
+
+      const doneItems = state.files.filter((f) => f.status === 'done' && f.compressedBlob);
       if (doneItems.length === 0) return;
 
       downloadAllBtn.disabled = true;
@@ -408,8 +559,10 @@
         const ext = getExtension();
 
         doneItems.forEach((item, index) => {
-          const rawName = item.originalFile.name.substring(0, item.originalFile.name.lastIndexOf('.')) || item.originalFile.name;
-          const fileName = `${rawName}_opti_${index + 1}.${ext}`;
+          const rawName = item.originalFile.name;
+          const dotIdx = rawName.lastIndexOf('.');
+          const baseName = dotIdx > 0 ? rawName.substring(0, dotIdx) : rawName;
+          const fileName = `${baseName}_opti_${index + 1}.${ext}`;
           zip.file(fileName, item.compressedBlob);
         });
 
@@ -421,9 +574,10 @@
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+        setTimeout(() => URL.revokeObjectURL(downloadUrl), 1500);
       } catch (err) {
         console.error('Gagal membuat ZIP:', err);
+        alert('Gagal membuat arsip ZIP. Coba unduh gambar secara terpisah.');
       } finally {
         downloadAllBtn.disabled = false;
         downloadAllBtn.textContent = 'Unduh Semua Sekaligus (.ZIP)';
@@ -431,7 +585,8 @@
     });
 
     clearBtn.addEventListener('click', () => {
-      state.files.forEach(item => {
+      currentRunId++;
+      state.files.forEach((item) => {
         if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
       });
       state.files = [];
@@ -439,21 +594,34 @@
       updateStats();
     });
 
-    qualityRange.addEventListener('input', (e) => {
-      qualityVal.textContent = `${e.target.value}%`;
+    qualityRange.addEventListener('input', () => {
+      syncControlsState();
     });
 
-    // Re-kompres saat setting diubah
-    [qualityRange, formatSelect, maxWidthInput].forEach((element) => {
+    formatSelect.addEventListener('change', () => {
+      syncControlsState();
+      reprocessIfNeeded();
+    });
+
+    targetKbInput.addEventListener('input', () => {
+      syncControlsState();
+    });
+
+    [qualityRange, maxWidthInput, targetKbInput].forEach((element) => {
       element.addEventListener('change', () => {
-        if (state.files.length > 0) {
-          state.files.forEach(f => f.status = 'pending');
-          processAllFiles();
-        }
+        syncControlsState();
+        reprocessIfNeeded();
       });
     });
 
-    // Trigger File Input dari Dropzone
+    kbPresets.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        targetKbInput.value = btn.getAttribute('data-kb');
+        syncControlsState();
+        reprocessIfNeeded();
+      });
+    });
+
     dropZone.addEventListener('click', () => fileInput.click());
 
     dropZone.addEventListener('keydown', (e) => {
@@ -470,8 +638,7 @@
       fileInput.value = '';
     });
 
-    // Drag and Drop Events
-    ['dragenter', 'dragover'].forEach(eventName => {
+    ['dragenter', 'dragover'].forEach((eventName) => {
       dropZone.addEventListener(eventName, (e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -479,7 +646,7 @@
       }, false);
     });
 
-    ['dragleave', 'drop'].forEach(eventName => {
+    ['dragleave', 'drop'].forEach((eventName) => {
       dropZone.addEventListener(eventName, (e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -493,6 +660,8 @@
         handleFiles(dt.files);
       }
     }, false);
+
+    syncControlsState();
   </script>
 </body>
 </html>
